@@ -1,21 +1,28 @@
 import turtle
 
 
-def koch_curve(t, order, size):
+def koch_curve(t, order, length):
     if order == 0:
-        t.forward(size)
-    else:
-        for angle in [60, -120, 60, 0]:
-            koch_curve(t, order - 1, size / 3)
-            t.left(angle)
+        t.forward(length)
+        return
+
+    # Рекурсивно малюємо чотири відрізки з
+    #  поворотами для створення сніжинки Коха
+    koch_curve(t, order - 1, length / 3)
+    t.left(60)
+    koch_curve(t, order - 1, length / 3)
+    t.right(120)
+    koch_curve(t, order - 1, length / 3)
+    t.left(60)
+    koch_curve(t, order - 1, length / 3)
 
 
-def koch_snow(t, length, level):
-    colors = ['red', 'green', 'blue']
+def koch_snow(t, order, length):
     """Малює повну сніжинку Коха з трьох сторін."""
+    colors = ['red', 'green', 'blue']
     for i in range(3):
-        t.pencolor(colors[i])
-        koch_curve(t, length, level)
+        t.pencolor(colors[i % len(colors)])
+        koch_curve(t, order, length)
         t.right(120)
 
 

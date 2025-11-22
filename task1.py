@@ -25,8 +25,10 @@ def parse_input():
 
 def copy_file(src_path, dest_dir):
     """Копіює один файл до цільової директорії, сортуючи за розширенням."""
-    src_path = pathlib.Path(src_path)
-    dest_dir = pathlib.Path(dest_dir)
+    if not isinstance(src_path, pathlib.Path):
+        src_path = pathlib.Path(src_path)
+    if not isinstance(dest_dir, pathlib.Path):
+        dest_dir = pathlib.Path(dest_dir)
 
     if not src_path.is_file():
         print(f'Skip non-file: {src_path}')
